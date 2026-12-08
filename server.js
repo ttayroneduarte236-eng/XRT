@@ -176,9 +176,9 @@ app.post('/api/logout', (req, res) => {
 // ---------- Área protegida (exemplo) ----------
 app.get('/painel', (req, res) => {
   if (!req.session.discordId || !statusAcesso(req.session.discordId).ativo) return res.redirect('/');
-  res.sendFile(path.join(__dirname, 'private', 'painel.html'));
+  res.sendFile(path.join(__dirname, 'painel.html'));
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 app.listen(PORT, () => console.log(`Rodando em http://localhost:${PORT}`));

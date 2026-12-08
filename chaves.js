@@ -1,7 +1,7 @@
 require('dotenv').config();
 const crypto = require('crypto');
 const fs = require('fs');
-const db = require('../db');
+const db = require('./db');
 
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem 0/O/1/I
 

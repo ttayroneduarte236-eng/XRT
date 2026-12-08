@@ -6,11 +6,11 @@
   "engines": { "node": ">=22 <23" },
   "scripts": {
     "start": "node server.js",
-    "gerar": "node scripts/chaves.js gerar",
-    "importar": "node scripts/chaves.js importar",
-    "listar": "node scripts/chaves.js listar",
-    "prazo": "node scripts/chaves.js prazo",
-    "revogar": "node scripts/chaves.js revogar"
+    "gerar": "node chaves.js gerar",
+    "importar": "node chaves.js importar",
+    "listar": "node chaves.js listar",
+    "prazo": "node chaves.js prazo",
+    "revogar": "node chaves.js revogar"
   },
   "dependencies": {
     "better-sqlite3": "^11.3.0",
