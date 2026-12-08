@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>XRT BYPASS - Clientes</title>
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --bg-card: #11131c;
+      --bg-input: #181b28;
+      --border-color: #24283b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --discord-blurple: #5865F2;
+      --discord-hover: #4752C4;
+      --accent-glow: rgba(88, 101, 242, 0.25);
+      --badge-bg: rgba(88, 101, 242, 0.15);
+      --badge-text: #818cf8;
+      --success: #10b981;
+      --error: #ef4444;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); background-color: #090a0f; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(88, 101, 242, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.06) 0%, transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    /* Cabeçalho / Marca */
+    .brand-header {
+      margin-top: 16px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5865F2, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand-mark {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Card Principal de Login */
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5865F2, #38bdf8, transparent);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .card-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .card-header p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Botão Discord */
+    .btn-discord {
+      width: 100%;
+      background-color: var(--discord-blurple);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 15px rgba(88, 101, 242, 0.35);
+    }
+
+    .btn-discord:hover {
+      background-color: var(--discord-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.5);
+    }
+
+    .btn-discord:active {
+      transform: translateY(0);
+    }
+
+    .btn-discord svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Divisor */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .divider span {
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-exclusive {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      border: 1px solid rgba(129, 140, 248, 0.25);
+    }
+
+    /* Seção de Chave (Key) */
+    .key-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .key-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 13px 14px 13px 40px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .key-input::placeholder {
+      color: var(--text-muted);
+      letter-spacing: normal;
+    }
+
+    .key-input:focus {
+      border-color: var(--discord-blurple);
+      box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      bottom: 13px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn-key {
+      width: 100%;
+      background-color: #1e2235;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-key:hover {
+      background-color: #262b42;
+      border-color: #3b4266;
+    }
+
+    /* Avisos de Acesso Restrito */
+    .access-notice {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .access-notice strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Mensagem de Feedback (Status) */
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      text-align: center;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .status-banner.error {
+      display: block;
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .status-banner.info {
+      display: block;
+      background-color: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      color: #c7d2fe;
+    }
+
+    /* Rodapé */
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-banner.success {
+      display: block;
+      background-color: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .user-bar[hidden] { display: none; }
+    .user-bar strong { color: var(--text-primary); }
+    .link-btn {
+      background: none; border: none; color: var(--badge-text);
+      cursor: pointer; font-size: 0.82rem; text-decoration: underline;
+    }
+    .btn-painel {
+      display: block; text-align: center; text-decoration: none;
+      margin-top: 12px; width: 100%;
+      background-color: var(--success); color: #04120c;
+      border-radius: 10px; padding: 13px 18px; font-weight: 700; font-size: 0.92rem;
+    }
+    .btn-painel[hidden] { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Marca Superior -->
+  <header class="brand-header">
+    <div class="brand-logo">
+      <div class="brand-icon" aria-hidden="true"><span class="brand-mark">XRT</span></div>
+      <span>XRT BYPASS</span>
+    </div>
+  </header>
+
+  <!-- Cartão Central de Autenticação -->
+  <main class="login-container">
+    <div class="card-header">
+      <h1>Acesse sua conta</h1>
+      <p>Como você quer entrar?</p>
+    </div>
+
+    <div id="userBar" class="user-bar" hidden></div>
+    <a id="painelBtn" class="btn-painel" href="/painel" hidden>Entrar no painel</a>
+
+    <!-- Login via Discord -->
+    <button type="button" class="btn-discord" id="discordLoginBtn">
+      <svg viewBox="0 0 127.14 96.36" aria-hidden="true">
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+      </svg>
+      Continuar com Discord
+    </button>
+
+    <!-- Divisor Exclusivo -->
+    <div class="divider" id="divider">
+      <span>ou <span class="badge-exclusive">exclusivo</span></span>
+    </div>
+
+    <!-- Formulário de Chave -->
+    <form class="key-form" id="keyForm" novalidate>
+      <div class="input-group">
+        <label for="accessKey">Sua chave</label>
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <input
+          type="text"
+          id="accessKey"
+          name="accessKey"
+          class="key-input"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          autocomplete="off"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-key">
+        Vincular e entrar
+      </button>
+    </form>
+
+    <!-- Feedback Dinâmico -->
+    <div id="statusBanner" class="status-banner" role="alert"></div>
+
+    <!-- Informações de Restrição -->
+    <div class="access-notice">
+      <strong>Acesso restrito a clientes ativos.</strong>
+      Use a mesma conta do Discord da compra.
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    XRT BYPASS &copy; 2026
+  </footer>
+
+  <script>
+    const discordBtn = document.getElementById('discordLoginBtn');
+    const divider = document.getElementById('divider');
+    const keyForm = document.getElementById('keyForm');
+    const accessKeyInput = document.getElementById('accessKey');
+    const statusBanner = document.getElementById('statusBanner');
+    const userBar = document.getElementById('userBar');
+    const painelBtn = document.getElementById('painelBtn');
+
+    let sessao = { logado: false, ativo: false };
+
+    function showStatus(message, type) {
+      statusBanner.textContent = message;
+      statusBanner.className = 'status-banner ' + type;
+    }
+
+    function fmtData(iso) {
+      return iso ? new Date(iso).toLocaleDateString('pt-BR') : null;
+    }
+
+    async function chamar(url, opcoes) {
+      const r = await fetch(url, Object.assign({
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }
+      }, opcoes));
+      let data = {};
+      try { data = await r.json(); } catch (e) {}
+      return { ok: r.ok, data };
+    }
+
+    function render() {
+      userBar.hidden = !sessao.logado;
+      discordBtn.hidden = sessao.logado;
+      divider.hidden = sessao.logado;
+      painelBtn.hidden = !sessao.ativo;
+      keyForm.hidden = sessao.ativo;
+
+      if (sessao.logado) {
+        userBar.textContent = '';
+        const quem = document.createElement('span');
+        quem.append('Conectado como ');
+        const nome = document.createElement('strong');
+        nome.textContent = sessao.nome;
+        quem.append(nome);
+        const sair = document.createElement('button');
+        sair.type = 'button';
+        sair.className = 'link-btn';
+        sair.textContent = 'Sair';
+        sair.addEventListener('click', async () => {
+          await chamar('/api/logout', { method: 'POST' });
+          statusBanner.className = 'status-banner';
+          await carregarSessao();
+        });
+        userBar.append(quem, sair);
+      }
+
+      if (sessao.ativo) {
+        const ate = fmtData(sessao.validade);
+        showStatus(ate ? 'Acesso ativo até ' + ate + '.' : 'Acesso ativo (vitalício).', 'success');
+      }
+    }
+
+    async function carregarSessao() {
+      const { data } = await chamar('/api/me');
+      sessao = data;
+      render();
+    }
+
+    // Formatação automática da chave XXXX-XXXX-XXXX-XXXX
+    accessKeyInput.addEventListener('input', (e) => {
+      let raw = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      if (raw.length > 16) raw = raw.slice(0, 16);
+      const parts = raw.match(/.{1,4}/g);
+      e.target.value = parts ? parts.join('-') : '';
+    });
+
+    discordBtn.addEventListener('click', () => {
+      showStatus('Redirecionando para o Discord...', 'info');
+      window.location.href = '/auth/discord';
+    });
+
+    keyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sessao.logado) {
+        showStatus('Entre com o Discord primeiro, usando a conta da compra.', 'error');
+        return;
+      }
+      const key = accessKeyInput.value.trim();
+      if (key.length < 19) {
+        showStatus('Por favor, insira uma chave de acesso válida.', 'error');
+        accessKeyInput.focus();
+        return;
+      }
+      showStatus('Verificando chave...', 'info');
+      const { ok, data } = await chamar('/api/redeem', {
+        method: 'POST',
+        body: JSON.stringify({ chave: key })
+      });
+      if (!ok) {
+        showStatus(data.erro || 'Não foi possível validar a chave.', 'error');
+        return;
+      }
+      accessKeyInput.value = '';
+      await carregarSessao();
+    });
+
+    if (new URLSearchParams(location.search).get('erro') === 'discord') {
+      showStatus('Não foi possível entrar com o Discord. Tente de novo.', 'error');
+      history.replaceState(null, '', '/');
+    }
+    carregarSessao();
+  </script>
+</body>
+</html>
